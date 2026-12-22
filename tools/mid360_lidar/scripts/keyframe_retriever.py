@@ -46,7 +46,7 @@ class Retriever(Node):
         self.race_generation=m.data
     def reset(self):self.clouds.clear();self.odom.clear();self.gravity.clear();self.last_query=None
     def odom_cb(self,m):
-        if (m.header.frame_id,m.child_frame_id)!=('odom','base_link'):return
+        if (m.header.frame_id,m.child_frame_id)!=('odom',getattr(self.a,'odom_body_frame','base_link')):return
         n=ns(m.header.stamp)
         try:self.odom[n]=message_pose(m.pose.pose)
         except ValueError:return
@@ -69,7 +69,7 @@ class Retriever(Node):
         while self.clouds and n-self.clouds[0][0]>1_000_000_000:self.clouds.popleft()
     def unavailable(self,why):
         if why!=self.last_reason:self.get_logger().warn(self.query_label+" unavailable: "+why);self.last_reason=why
-        m=self.Msg();m.region_id=self.db.region_id;m.reason=why
+        m=self.Msg();m.recovery_generation=getattr(self,'recovery_generation',0);m.region_id=self.db.region_id;m.reason=why
         m.map_sha256=self.db.map_sha;m.library_sha256=self.db.library_sha;m.profile_sha256=self.db.profile_sha
         if self.clouds:m.cloud.header.stamp=self.clouds[-1][1]
         m.cloud.header.frame_id='odom';self.pub.publish(m);self.status.publish(String(data=json.dumps({'ready':False,'reason':why})))
@@ -106,7 +106,7 @@ class Retriever(Node):
     def publish_query(self,q,result):
         n,stamp,start,p,ob=q['n'],q['stamp'],q['start'],q['p'],q['ob']
         hypotheses,enc,ret=result
-        m=self.Msg();m.cloud=build_cloud(stamp,'odom',transformed(p,ob));m.window_start_ns=start;m.region_id=self.db.region_id;m.map_sha256=self.db.map_sha;m.library_sha256=self.db.library_sha;m.profile_sha256=self.db.profile_sha;m.encoding_ms=enc;m.retrieval_ms=ret;m.ready=True;m.reason=getattr(self.db,'packet_reason','all_reference_candidates')
+        m=self.Msg();m.recovery_generation=getattr(self,'recovery_generation',0);m.cloud=build_cloud(stamp,'odom',transformed(p,ob));m.window_start_ns=start;m.region_id=self.db.region_id;m.map_sha256=self.db.map_sha;m.library_sha256=self.db.library_sha;m.profile_sha256=self.db.profile_sha;m.encoding_ms=enc;m.retrieval_ms=ret;m.ready=True;m.reason=getattr(self.db,'packet_reason','all_reference_candidates')
         for h in hypotheses:
             t=h['map_T_odom'];q=Rotation.from_matrix(t[:3,:3]).as_quat();v=Transform();v.translation.x=float(t[0,3]);v.translation.y=float(t[1,3]);v.translation.z=float(t[2,3]);v.rotation.x=float(q[0]);v.rotation.y=float(q[1]);v.rotation.z=float(q[2]);v.rotation.w=float(q[3]);m.map_to_odom.append(v);m.ids.append(h['id']);m.scores.append(h['distance'])
         if self.last_reason is not None:self.get_logger().info(self.query_label+" ready: candidates="+str(len(hypotheses)));self.last_reason=None
