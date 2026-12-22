@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "map_sha256": "c84fba59d8c6342aa72c5c53599152295e27948ff0e3317d95fd9f3c12c1ab55",
+  "index_sha256": "ddbc10a733d7fa6e94b1202bafed939214e8c2b23101345303a5885127a6c4f6",
+  "source": "3D label contact; candidate adjacency, not certified traversability",
+  "distance_m": 0.75,
+  "min_contact_points": 20,
+  "neighbors": {
+    "1": [
+      2,
+      3
+    ],
+    "2": [
+      1,
+      3,
+      4
+    ],
+    "3": [
+      1,
+      2,
+      4
+    ],
+    "4": [
+      2,
+      3,
+      5,
+      6,
+      11,
+      12
+    ],
+    "5": [
+      4,
+      11,
+      12
+    ],
+    "6": [
+      4,
+      7,
+      12
+    ],
+    "7": [
+      6,
+      12
+    ],
+    "8": [
+      9,
+      12
+    ],
+    "9": [
+      8,
+      12,
+      13
+    ],
+    "10": [
+      11,
+      12
+    ],
+    "11": [
+      4,
+      5,
+      10,
+      12
+    ],
+    "12": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13
+    ],
+    "13": [
+      9,
+      12
+    ]
+  },
+  "edges": [
+    {
+      "a": 1,
+      "b": 2,
+      "contact_points": 568,
+      "min_distance": 0.030617959237403042
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "contact_points": 478,
+      "min_distance": 0.03833472491427409
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "contact_points": 1061,
+      "min_distance": 0.017917518583505234
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "contact_points": 824,
+      "min_distance": 0.025426109144830105
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "contact_points": 1322,
+      "min_distance": 0.014190149129311715
+    },
+    {
+      "a": 4,
+      "b": 5,
+      "contact_points": 947,
+      "min_distance": 0.029763468528275036
+    },
+    {
+      "a": 4,
+      "b": 6,
+      "contact_points": 851,
+      "min_distance": 0.017409088237121687
+    },
+    {
+      "a": 4,
+      "b": 11,
+      "contact_points": 596,
+      "min_distance": 0.02955924554099454
+    },
+    {
+      "a": 4,
+      "b": 12,
+      "contact_points": 375,
+      "min_distance": 0.026826902424070882
+    },
+    {
+      "a": 5,
+      "b": 11,
+      "contact_points": 1077,
+      "min_distance": 0.021466856777613993
+    },
+    {
+      "a": 5,
+      "b": 12,
+      "contact_points": 714,
+      "min_distance": 0.029902075566760816
+    },
+    {
+      "a": 6,
+      "b": 7,
+      "contact_points": 991,
+      "min_distance": 0.042244779295641896
+    },
+    {
+      "a": 6,
+      "b": 12,
+      "contact_points": 561,
+      "min_distance": 0.024324264487002544
+    },
+    {
+      "a": 7,
+      "b": 12,
+      "contact_points": 1242,
+      "min_distance": 0.029770360306042156
+    },
+    {
+      "a": 8,
+      "b": 9,
+      "contact_points": 1058,
+      "min_distance": 0.04294229422328572
+    },
+    {
+      "a": 8,
+      "b": 12,
+      "contact_points": 2649,
+      "min_distance": 0.025790384097064373
+    },
+    {
+      "a": 9,
+      "b": 12,
+      "contact_points": 2250,
+      "min_distance": 0.017001814186992426
+    },
+    {
+      "a": 9,
+      "b": 13,
+      "contact_points": 1925,
+      "min_distance": 0.04202581687780275
+    },
+    {
+      "a": 10,
+      "b": 11,
+      "contact_points": 1143,
+      "min_distance": 0.029701101635966072
+    },
+    {
+      "a": 10,
+      "b": 12,
+      "contact_points": 1471,
+      "min_distance": 0.029087009723990656
+    },
+    {
+      "a": 11,
+      "b": 12,
+      "contact_points": 943,
+      "min_distance": 0.025760489782042734
+    },
+    {
+      "a": 12,
+      "b": 13,
+      "contact_points": 2015,
+      "min_distance": 0.04031810056339642
+    }
+  ]
+}
