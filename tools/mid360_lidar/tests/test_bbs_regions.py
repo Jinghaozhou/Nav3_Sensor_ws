@@ -11,7 +11,7 @@ class Regions(unittest.TestCase):
   self.assertEqual(a['region_id'],2);self.assertEqual(b['region_id'],10);self.assertNotEqual(a['model'],b['model'])
   for k in ('timeout_ms','maximum_candidates','minimum_initial_overlap_percent'):self.assertEqual(a[k],b[k])
  def test_unsupported_regions_rejected(self):
-  for n in ('space_0','space_20','space_100','space_2 space_10'):
+  for n in ('space_0','space_14','space_20','space_100','space_2 space_10'):
    with self.assertRaises(ValueError):bbs_config_for_region(n)
  def test_no_fake_entrance_seeds(self):
   import yaml

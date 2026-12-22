@@ -16,14 +16,14 @@ DEFAULT_BBS_CONFIG = ROOT/'config/bbs_initialization.json'
 
 def bbs_config_for_region(region):
     from region_profiles import region_number
-    number=region_number(region)
-    return DEFAULT_BBS_CONFIG if number==2 else ROOT/f'config/bbs_initialization_space_{number}.json'
+    number = region_number(region)
+    return DEFAULT_BBS_CONFIG if number == 2 else ROOT/f'config/bbs_initialization_space_{number}.json'
 
 class BbsDatabase:
     def __init__(self, map_path, config_path=DEFAULT_BBS_CONFIG, output=None):
         self.search_config=json.loads(Path(config_path).read_text()); c=self.search_config
         if c['schema_version']!=1 or c['region_id'] not in range(1,14):
-            raise ValueError('Only configured space_1 through space_13 BBS profiles are supported')
+            raise ValueError('BBS区域编号必须在1至13之间')
         for k in ['timeout_ms','threads','levels','maximum_candidates']:
             if not isinstance(c[k],int) or c[k]<1: raise ValueError('Invalid BBS '+k)
         if not 1<=c['maximum_candidates']<=64 or not 0<c['competition_score_gap']<1 or not 0<c['minimum_occupancy_fraction']<1:
