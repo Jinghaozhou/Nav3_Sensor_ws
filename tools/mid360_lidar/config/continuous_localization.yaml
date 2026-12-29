@@ -17,7 +17,7 @@
     vgicp_threads: 4
     vgicp_neighbors: 20
     vgicp_max_correspondence_scale: 3.0
-    min_overlap_percent: 60.0
+    min_overlap_percent: 45.0
     use_prior_tracking: true
     prior_crop_margin_m: 5.0
     prior_max_age_sec: 30.0
